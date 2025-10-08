@@ -88,7 +88,7 @@ void EXTI1_IRQHandler(void) {
     }
 }
 
-// EXTI1 Triggers on the rising and falling edge of quadrature encoder signal B
+// EXTI2 Triggers on the rising and falling edge of quadrature encoder signal B
 // At the interrupt, if A and B are equal (moving CW) then the counter increases
 // if A and B are not equal (moving CCW) then the counter decreases
 void EXTI2_IRQHandler(void) {
