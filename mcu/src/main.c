@@ -69,6 +69,9 @@ int main(void) {
 
 }
 
+// EXTI1 Triggers on the rising and falling edge of quadrature encoder signal A
+// At the interrupt, if A and B are equal (moving CCW) then the counter decreases
+// if A and B are not equal (moving CW) then the counter increases
 void EXTI1_IRQHandler(void) {
     // Check if PA1 was what triggered our interrupt
     if (EXTI->PR1 & (1 << gpioPinOffset(1))) {
@@ -85,6 +88,9 @@ void EXTI1_IRQHandler(void) {
     }
 }
 
+// EXTI1 Triggers on the rising and falling edge of quadrature encoder signal B
+// At the interrupt, if A and B are equal (moving CW) then the counter increases
+// if A and B are not equal (moving CCW) then the counter decreases
 void EXTI2_IRQHandler(void) {
     // Check if PA2 was what triggered our interrupt
     if (EXTI->PR1 & (1 << gpioPinOffset(2))) {
